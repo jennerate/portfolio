@@ -67,20 +67,20 @@ body.is-mobile-dragging * {
     -moz-user-select: none !important;
     -ms-user-select: none !important;
     user-select: none !important;
-    
-    overscroll-behavior: none !important; 
-    touch-action: none !important; 
+
+    overscroll-behavior: none !important;
+    touch-action: none !important;
 }
 
 /* 2. HOVER LINK STATE (Buttons/Links) */
-a, 
-button, 
-.hover-btn, 
+a,
+button,
+.hover-btn,
 .dark-btn {
     cursor: url('assets/hoverpointer.png') 20 0, pointer !important;
 }
 
-.sticker, 
+.sticker,
 .sticker-placed-root .placed-sticker,
 .sheet-stickers .sticker {
     cursor: url('assets/hover.png') 32 32, grab !important;
@@ -93,6 +93,7 @@ body.is-grabbing *,
 .sticker-placed-root .placed-sticker:active {
     cursor: url('assets/grab.png') 32 32, grabbing !important;
 }
+
 /* --- RESET & BASE STYLES --- */
 * {
     margin: 0;
@@ -489,6 +490,20 @@ footer {
         background-position: center;
     }
 
+    #meta-verified {
+        position: relative;
+        background-image: url('assets/metaverified.gif');
+        background-size: cover;
+        background-repeat: no-repeat;
+        min-height: 50rem;
+        background-position: center;
+    }
+
+    #meta-verified .media-container {
+        background-color: transparent;
+    }
+
+
     #illustrations {
         position: relative;
         background-image: url('assets/Frank.png');
@@ -502,6 +517,9 @@ footer {
     .occlude {
         background-color: white;
         width: fit-content;
+        box-shadow: 0 0 40px 30px white;
+        /* padding: 1rem; */
+        border-radius: 8px;
     }
 
     .carousel-arrow {
@@ -557,7 +575,6 @@ footer {
 @media (min-width: 1441px) {
     :root {
         --site-padding: 5rem;
-
         --section-font-size: 1rem;
         --section-line-height: 1.25rem;
 
@@ -570,13 +587,18 @@ footer {
     }
 
     #verification,
-    #design-systems {
+    #design-systems,
+    #meta-verfied {
         min-height: 55rem;
         background-position: center;
     }
 
     #design-systems {
         background-position: center 100%;
+    }
+
+    #meta-verified {
+        background-size: 101%;
     }
 
     .repeat-pattern {
@@ -691,7 +713,8 @@ footer {
     }
 
     #verification,
-    #design-systems {
+    #design-systems,
+    #meta-verfied {
         min-height: 80rem;
         background-position: center;
     }
@@ -716,11 +739,11 @@ body.is-grabbing * {
 }
 
 .sticker[data-id="s3"] {
-    transform: rotate(2deg); 
+    transform: rotate(2deg);
 }
 
 .sticker[data-id="s2"] {
-    z-index: 10; 
+    z-index: 10;
 }
 
 .sticker-placed-root {
@@ -919,6 +942,7 @@ body.is-grabbing * {
         transform: translate(-50%, -50%) scale(1.2);
         opacity: 0.7;
     }
+
     to {
         transform: translate(-50%, -50%) scale(1);
         opacity: 1;
@@ -1108,6 +1132,7 @@ body.is-grabbing * {
 }
 
 @media (min-width: 768px) {
+
     .sheet-backdrop,
     .bottom-sheet,
     .trash-can {
