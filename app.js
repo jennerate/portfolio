@@ -16,10 +16,15 @@
     var w = window.innerWidth, mob = w < 760;
     state.mobile = mob;
     root.style.setProperty('--u', (mob ? 1.1 : w / 1728).toFixed(4) + 'px');
+    // Play is drawn in plain px, so it gets its own zoom factor (never shrinks below its designed size)
+    root.style.setProperty('--ps', playScale().toFixed(4));
     root.classList.toggle('mob', mob);
   }
+  function playScale() { return state.mobile ? 1 : Math.max(1, window.innerWidth / 1728); }
   window.addEventListener('resize', onResize);
   onResize();
+  // only animate --u on later resizes, not on the first paint
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('ready'); }); });
 
   /* ---------- clock ---------- */
   function fmt(opts, locale) {
@@ -343,11 +348,13 @@
     function stepView(d) { var f = flat[flatIndex() + d]; if (!f) return; R.wins.view.pi = f.pi; R.wins.view.mi = f.mi; renderView(); }
     R.openProj = openProj;
 
-    function rel(e) { var r = R.root.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    function pt(e) { var r = R.root.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top - 26 }; }
+    // Play is zoomed by --ps: pointer positions are in screen px, layout is in unzoomed px
+    function S() { return playScale(); }
+    function rel(e) { var r = R.root.getBoundingClientRect(), s = S(); return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s }; }
+    function pt(e) { var p = rel(e); return { x: p.x, y: p.y - 26 }; }
     function fit() {
       var c = R.canvas, r = R.root; if (!c || !r) return;
-      var w = r.clientWidth, h = r.clientHeight - 26, dpr = window.devicePixelRatio || 1, keep = null;
+      var w = r.clientWidth, h = r.clientHeight - 26, dpr = (window.devicePixelRatio || 1) * S(), keep = null;
       try { if (c.width) keep = c.toDataURL(); } catch (e) {}
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.width = w + 'px'; c.style.height = h + 'px';
       R.ctx = c.getContext('2d'); R.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -395,11 +402,11 @@
       if (!R.root) return;
       if (R.carry || R.drag) hot(e);
       if (R.carry) { var p = rel(e); moveGhost(p.x, p.y); return; }
-      if (R.drag && R.drag.k === 'stk') { var d = R.drag; d.s.x = d.x + e.clientX - d.sx; d.s.y = d.y + e.clientY - d.sy; placeSticker(d.s); return; }
+      if (R.drag && R.drag.k === 'stk') { var d = R.drag; d.s.x = d.x + (e.clientX - d.sx) / S(); d.s.y = d.y + (e.clientY - d.sy) / S(); placeSticker(d.s); return; }
       if (R.drag) {
-        var dr = R.drag, r = R.root.getBoundingClientRect(), w = R.wins[dr.k];
-        w.x = Math.max(-300, Math.min(r.width - 80, dr.x + e.clientX - dr.sx));
-        w.y = Math.max(26, Math.min(r.height - 30, dr.y + e.clientY - dr.sy));
+        var dr = R.drag, s = S(), rw = R.root.clientWidth, rh = R.root.clientHeight, w = R.wins[dr.k];
+        w.x = Math.max(-300, Math.min(rw - 80, dr.x + (e.clientX - dr.sx) / s));
+        w.y = Math.max(26, Math.min(rh - 30, dr.y + (e.clientY - dr.sy) / s));
         applyWin(dr.k);
       } else if (R.drawing && R.tool !== 'line') {
         var b = pt(e); stroke(R.drawing.a, b); R.drawing.a = b;

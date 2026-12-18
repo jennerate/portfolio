@@ -8,7 +8,8 @@ html,body{margin:0;height:100%;background:#1a1a1a}
 @font-face{font-family:"Sohne";src:url("assets/fonts/Sohne-Buch.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @property --u{syntax:'<length>';inherits:true;initial-value:1px}
 body{margin:0;background:#1a1a1a}
-.root{--u:1px;transition:--u 900ms cubic-bezier(.22,.61,.36,1);font-size:calc(12 * var(--u));line-height:1.38}
+.root{--u:1px;font-size:calc(12 * var(--u));line-height:1.38}
+.root.ready{transition:--u 900ms cubic-bezier(.22,.61,.36,1)}
 .nav{display:block;background:none;border:0;padding:0;font:inherit;color:#e6e6e6;cursor:pointer;text-align:left}
 .nav{color:#8c8c8c;transition:color 220ms ease;font-family:"NeueBit",ui-monospace,monospace;font-weight:700;font-size:calc(16 * var(--u));line-height:calc(16 * var(--u));letter-spacing:.02em}
 .nav:hover,.nav.on,.nav.namebit{color:#f2f2f2}
@@ -82,6 +83,7 @@ body{margin:0;background:#1a1a1a}
 .rtwrap .win{position:absolute;background:#fff;border:1px solid #000;box-shadow:2px 2px 0 #000;display:flex;flex-direction:column;max-height:calc(100% - 44px)}
 .rtwrap .scroll{overflow:auto;flex:1 1 auto;min-height:0}
 .rtwrap .rtroot{user-select:none;-webkit-user-select:none}
+.rtwrap .rtroot{zoom:var(--ps,1);height:calc(100vh / var(--ps,1))!important;height:calc(100dvh / var(--ps,1))!important}
 .rtwrap .bar{height:24px;flex:none;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6px;cursor:grab;user-select:none;touch-action:none}
 .rtwrap .bar:active{cursor:grabbing}
 .rtwrap .bar b{font-weight:400;font-size:14px;letter-spacing:.01em}
