@@ -15,7 +15,10 @@
   function onResize() {
     var w = window.innerWidth, mob = w < 760;
     state.mobile = mob;
-    root.style.setProperty('--u', (mob ? 1.1 : w / 1728).toFixed(4) + 'px');
+    // --u scales layout, --f scales text; on every desktop width text follows the same math as the layout
+    var u = mob ? 1.1 : w / 1728;
+    root.style.setProperty('--u', u.toFixed(4) + 'px');
+    root.style.setProperty('--f', u.toFixed(4) + 'px');
     // Play is drawn in plain px, so it gets its own zoom factor (never shrinks below its designed size)
     root.style.setProperty('--ps', playScale().toFixed(4));
     root.classList.toggle('mob', mob);
@@ -73,7 +76,7 @@
     var cap = document.createElement('div');
     cap.style.cssText = 'margin: 0; padding: calc(12 * var(--u)) 0 0; display: flex; flex-direction: column; gap: calc(4 * var(--u))';
     var t = document.createElement('div'); t.className = 'bit'; t.style.color = '#ffffff'; t.textContent = p.title;
-    var b = document.createElement('p'); b.style.cssText = 'margin: 0; color: rgba(240,240,240,.35)'; b.textContent = p.blurb;
+    var b = document.createElement('p'); b.className = 'blurb'; b.style.cssText = 'margin: 0; color: rgba(240,240,240,.25)'; b.textContent = p.blurb;
     cap.appendChild(t); cap.appendChild(b); art.appendChild(cap);
     projectsEl.appendChild(art);
   });
@@ -223,7 +226,7 @@
         proj: { x: 300, y: 60, z: 1, open: false, pi: 0 },
         view: { x: 250, y: 44, z: 1, open: false, pi: 0, mi: 0 },
         scrap: { x: 330, y: 150, z: 1, open: false },
-        info: { x: 760, y: 300, z: 1, open: false }
+        info: { x: 760, y: 140, z: 1, open: false }
       };
       // All Work rows
       var tb = q('#rt-rows');
