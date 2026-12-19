@@ -50,7 +50,7 @@ window.SITE = {
       playDesc: 'Cards designed to hold up in any language and script, from English and German to Thai, Japanese, Arabic and Hebrew, including right-to-left layouts and dark mode.',
       media: [
         { src: 'assets/work/tiles-01.jpg', type: 'image', alt: 'Creator post', file: 'Creator post.png', caption: 'Creator post' },
-        { src: 'assets/work/tiles-02.jpg', type: 'image', alt: 'Card system', file: 'Card system.png', caption: 'Card system' },
+        { src: 'assets/work/tiles-02.mp4', type: 'video', alt: 'Card system', file: 'Card system.mov', caption: 'Card system' },
         { src: 'assets/work/tiles-03.jpg', type: 'image', alt: 'Localized wallpapers', file: 'Wallpapers.png', caption: 'Localized wallpapers' }
       ]
     },
