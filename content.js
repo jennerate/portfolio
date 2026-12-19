@@ -19,7 +19,7 @@ window.SITE = {
 
   projects: [
     {
-      name: 'Scam prevention',
+      name: 'AI Experiences',
       title: 'Designing a helpful no',
       blurb: "In 2024, Singaporeans lost a record S$1.1 billion to scams, and new regulation required every advertiser to verify their identity, a step many legitimate businesses would struggle with. As lead designer, I shipped an agentic experience that turned dead-end rejections into a helpful no: plain-language guidance on what went wrong and how to fix it, localized across languages and document types. In 2025, Singapore saw its first decline in scams in eight years.",
       year: '2026', date: 'November 2026', surface: 'Meta AI business assistant',
@@ -31,10 +31,10 @@ window.SITE = {
       ]
     },
     {
-      name: 'Regulated ads authorization',
+      name: 'Onboarding',
       title: 'Safer corners of a riskier internet',
       blurb: "Every time drug, gambling or CBD content shows up in your feed, someone decided it was safe to be there. That decision was mine, and when I started the process took 28 days. As design lead (and later product manager) I ran verification for the internet's most regulated categories for gambling, prescription drugs, CBD, addiction treatment centers, and crypto. On paper, it was a redesign. In practice, I pushed us to rebuild the platform from the ground up, centered on three core features: onboarding, permission sharing and status tracking. We shipped six months early and got verification down to 2 days.",
-      year: '[Year]', date: '[Month Year]', surface: 'Meta Business Suite',
+      year: '2025', date: '[Month Year]', surface: 'Meta Business Suite',
       playDesc: 'Authorization flows for advertisers in regulated categories, including online gambling, prescription drugs and CBD.',
       media: [
         { src: 'assets/work/regulated-01.mp4', type: 'video', alt: 'Prescription drugs onboarding', file: 'Rx onboarding.mov', caption: 'Prescription drugs onboarding' },
@@ -43,19 +43,19 @@ window.SITE = {
       ]
     },
     {
-      name: 'Localized data cards',
+      name: 'Design Systems',
       title: 'Building a tile family for every script and screen',
       blurb: "When a design system falls behind, teams don't complain. They quietly build their own workarounds. Our info and image tiles, among the most used components at Meta, couldn't keep up with the image-heavy, information-dense layouts teams needed. So I rebuilt them as a family: one set of tiles that works in every language, script and layout direction, from Hebrew to Hindi, across devices and accessibility needs, with room for whatever comes next. The goal was simple: everyone gets the same good experience, whoever they are and wherever they're reading. Within a month, teams stopped building workarounds and came back to the system.",
-      year: '[Year]', date: '[Month Year]', surface: 'Data visualization',
+      year: '2021', date: '[Month Year]', surface: 'Data visualization',
       playDesc: 'Cards designed to hold up in any language and script, from English and German to Thai, Japanese, Arabic and Hebrew, including right-to-left layouts and dark mode.',
       media: [
-        { src: 'assets/work/tiles-01.jpg', type: 'image', alt: 'Creator post', file: 'Creator post.png', caption: 'Creator post' },
+        { src: 'assets/work/tiles-01.mp4', type: 'video', alt: 'Creator post', file: 'Creator post.mov', caption: 'Creator post' },
         { src: 'assets/work/tiles-02.mp4', type: 'video', alt: 'Card system', file: 'Card system.mov', caption: 'Card system' },
         { src: 'assets/work/tiles-03.jpg', type: 'image', alt: 'Localized wallpapers', file: 'Wallpapers.png', caption: 'Localized wallpapers' }
       ]
     },
     {
-      name: 'Productivity Tooling',
+      name: 'Internal Tools',
       title: 'Bringing order to years of saved reports',
       blurb: "Marketers live in their reports. But after years of saved views, shared links and one-off exports, finding the right one meant scrolling through a long, nearly identical list and hoping the name gave it away. I led a redesign of the world’s most visited reporting tool with one goal: help people find what they need fast. We shipped 3 features: search, filtering and a visual refresh so marketers could find a report in seconds, not minutes.",
       year: '2019', date: 'September 2019', surface: 'Reporting',
