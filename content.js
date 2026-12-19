@@ -25,7 +25,7 @@ window.SITE = {
       year: '2026', date: 'November 2026', surface: 'Meta AI business assistant',
       playDesc: 'Advertiser verification built into the Meta AI business assistant, across Meta Business Suite, Ads Manager and meta.ai. The agent recommends documents businesses actually have and answers follow-up questions inline.',
       media: [
-        { src: 'assets/work/meta-ai-01.mp4', type: 'video', alt: 'Getting verified to run ads in Singapore with Meta AI', file: 'Meta AI verification.mov', caption: 'Getting verified in Singapore with Meta AI' },
+        { src: 'assets/work/meta-ai-verification.mp4', type: 'video', alt: 'Getting verified to run ads in Singapore with Meta AI', file: 'Meta AI verification.mov', caption: 'Getting verified in Singapore with Meta AI' },
         { src: 'assets/work/meta-ai-02.mp4', type: 'video', alt: 'Animated Meta AI, Safari and Photos app icons', file: 'App icons.mov', caption: 'Available across Meta AI, Safari and Photos' },
         { src: 'assets/work/meta-ai-03-redacted.jpg', type: 'image', alt: 'Try a different document (redacted)', file: 'Different document.png', caption: 'Try a different document', redacted: true }
       ]
