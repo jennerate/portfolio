@@ -275,7 +275,7 @@
         var el = e.target.closest('[data-rt]'); if (!el) return;
         var a = el.dataset.rt;
         if (a.indexOf('open:') === 0) show(a.slice(5));
-        else if (a === 'proto') openView(SITE.prototype[0], SITE.prototype[1]);
+        else if (a === 'proto') openProto();
         else if (a === 'exit') stopPlay();
         else if (a === 'trash') clearAll();
       });
@@ -323,7 +323,7 @@
       var p = SITE.projects[pi];
       q('#rt-pname').textContent = p.name; q('#rt-pitems').textContent = p.media.length + ' items';
       q('#rt-psurface').textContent = p.surface || ''; q('#rt-pdate').textContent = p.date || '';
-      q('#rt-pdesc').textContent = p.playDesc || p.blurb;
+      q('#rt-pdesc').textContent = p.playDesc || p.blurb; q('#rt-pdesc').hidden = false;
       var g = q('#rt-pgrid'); g.innerHTML = '';
       p.media.forEach(function (m, mi) {
         var b = document.createElement('button'); b.className = 'thumb'; b.setAttribute('aria-label', 'Open ' + m.file);
@@ -334,10 +334,26 @@
       });
       R.wins.proj.pi = pi; show('proj');
     }
+    // Prototypes folder: every video across all projects, playing together in the project window
+    function openProto() {
+      var vids = flat.filter(function (f) { return f.m.type === 'video'; });
+      q('#rt-pname').textContent = 'Prototypes'; q('#rt-pitems').textContent = vids.length + ' items';
+      q('#rt-psurface').textContent = 'MP4 videos'; q('#rt-pdate').textContent = '';
+      q('#rt-pdesc').textContent = ''; q('#rt-pdesc').hidden = true;
+      var g = q('#rt-pgrid'); g.innerHTML = '';
+      vids.forEach(function (f) {
+        var b = document.createElement('button'); b.className = 'thumb'; b.setAttribute('aria-label', 'Open ' + f.m.file);
+        var fr = document.createElement('div'); fr.className = 'frame'; fr.appendChild(mediaEl(f.m));
+        var sp = document.createElement('span'); sp.textContent = f.m.file;
+        b.appendChild(fr); b.appendChild(sp); b.addEventListener('click', function () { openView(f.pi, f.mi); });
+        g.appendChild(b);
+      });
+      R.wins.proj.pi = -1; show('proj');
+    }
     function renderView() {
       var v = R.wins.view, p = SITE.projects[v.pi], m = p.media[v.mi];
       q('#rt-vfile').textContent = m.file; q('#rt-vproject').textContent = p.name;
-      q('#rt-vkind').textContent = m.type === 'video' ? 'QuickTime movie' : 'PNG image';
+      q('#rt-vkind').textContent = m.type === 'video' ? 'MP4 video' : 'PNG image';
       var box = q('#rt-vmedia'); box.innerHTML = '';
       var el = mediaEl(m, { alt: true });
       el.style.cssText = 'display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #000';

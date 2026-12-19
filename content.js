@@ -25,9 +25,9 @@ window.SITE = {
       year: '2026', date: 'November 2026', surface: 'Meta AI business assistant',
       playDesc: 'Advertiser verification built into the Meta AI business assistant, across Meta Business Suite, Ads Manager and meta.ai. The agent recommends documents businesses actually have and answers follow-up questions inline.',
       media: [
-        { src: 'assets/work/meta-ai-verification.mp4', type: 'video', alt: 'Getting verified to run ads in Singapore with Meta AI', file: 'Meta AI verification.mov', caption: 'Getting verified in Singapore with Meta AI' },
-        { src: 'assets/work/meta-ai-02.mp4', type: 'video', alt: 'Animated Meta AI, Safari and Photos app icons', file: 'App icons.mov', caption: 'Available across Meta AI, Safari and Photos' },
-        { src: 'assets/work/meta-ai-03-redacted.jpg', type: 'image', alt: 'Try a different document (redacted)', file: 'Different document.png', caption: 'Try a different document', redacted: true }
+        { src: 'assets/work/meta-ai-verification.mp4', type: 'video', alt: 'Getting verified to run ads in Singapore with Meta AI', file: 'Meta AI verification.mp4', caption: 'AI verification' },
+        { src: 'assets/work/meta-ai-02.mp4', type: 'video', alt: 'Animated Meta AI, Safari and Photos app icons', file: 'App icons.mp4', caption: 'Multi-surface entry points' },
+        { src: 'assets/work/meta-ai-03-redacted.jpg', type: 'image', alt: 'Try a different document (redacted)', file: 'Different document.png', caption: 'AI error recovery', redacted: true }
       ]
     },
     {
@@ -37,9 +37,9 @@ window.SITE = {
       year: '2025', date: '[Month Year]', surface: 'Meta Business Suite',
       playDesc: 'Authorization flows for advertisers in regulated categories, including online gambling, prescription drugs and CBD.',
       media: [
-        { src: 'assets/work/regulated-01.mp4', type: 'video', alt: 'Prescription drugs onboarding', file: 'Rx onboarding.mov', caption: 'Prescription drugs onboarding' },
-        { src: 'assets/work/regulated-02.jpg', type: 'image', alt: 'Prescription drug ads panel with the Request authorization menu open', file: 'Request authorization.png', caption: 'Requesting authorization for an ad account' },
-        { src: 'assets/work/regulated-03.mp4', type: 'video', alt: 'Extending an existing CBD authorization to more ad accounts', file: 'Extend CBD.mov', caption: 'Extending an existing CBD authorization' }
+        { src: 'assets/work/regulated-01.mp4', type: 'video', alt: 'Prescription drugs onboarding', file: 'Rx onboarding.mp4', caption: 'Eligibility screening' },
+        { src: 'assets/work/regulated-02.jpg', type: 'image', alt: 'Prescription drug ads panel with the Request authorization menu open', file: 'Request authorization.png', caption: 'Authorization hub' },
+        { src: 'assets/work/regulated-03.mp4', type: 'video', alt: 'Extending an existing CBD authorization to more ad accounts', file: 'Extend CBD.mp4', caption: 'Permission sharing' }
       ]
     },
     {
@@ -49,9 +49,9 @@ window.SITE = {
       year: '2021', date: '[Month Year]', surface: 'Data visualization',
       playDesc: 'Cards designed to hold up in any language and script, from English and German to Thai, Japanese, Arabic and Hebrew, including right-to-left layouts and dark mode.',
       media: [
-        { src: 'assets/work/tiles-01.mp4', type: 'video', alt: 'Creator post', file: 'Creator post.mov', caption: 'Creator post' },
-        { src: 'assets/work/tiles-02.mp4', type: 'video', alt: 'Card system', file: 'Card system.mov', caption: 'Card system' },
-        { src: 'assets/work/tiles-03.jpg', type: 'image', alt: 'Localized wallpapers', file: 'Wallpapers.png', caption: 'Localized wallpapers' }
+        { src: 'assets/work/tiles-01.mp4', type: 'video', alt: 'Creator post', file: 'Creator post.mp4', caption: 'Media tiles' },
+        { src: 'assets/work/tiles-02.mp4', type: 'video', alt: 'Card system', file: 'Card system.mp4', caption: 'Localization testing' },
+        { src: 'assets/work/tiles-03.jpg', type: 'image', alt: 'Localized wallpapers', file: 'Wallpapers.png', caption: 'Media grids' }
       ]
     },
     {
@@ -61,9 +61,9 @@ window.SITE = {
       year: '2019', date: 'September 2019', surface: 'Reporting',
       playDesc: 'How do we modernize our surfaces? Reporting, search and feature discovery for teams that live in spreadsheets.',
       media: [
-        { src: 'assets/work/reports-01.jpg', type: 'image', alt: 'Weekly spend report table', file: 'Spend report.png', caption: 'Weekly spend report' },
-        { src: 'assets/work/reports-02.jpg', type: 'image', alt: 'Feature card', file: 'Feature card.png', caption: 'Feature card' },
-        { src: 'assets/work/reports-03.jpg', type: 'image', alt: 'Search panel with reports, creators and filters', file: 'Search panel.png', caption: 'Search across reports, creators and metrics' }
+        { src: 'assets/work/reports-01.jpg', type: 'image', alt: 'Weekly spend report table', file: 'Spend report.png', caption: 'Data tables' },
+        { src: 'assets/work/reports-02.jpg', type: 'image', alt: 'Feature card', file: 'Feature card.png', caption: 'Feature discovery' },
+        { src: 'assets/work/reports-03.jpg', type: 'image', alt: 'Search panel with reports, creators and filters', file: 'Search panel.png', caption: 'Unified search' }
       ]
     }
   ],
